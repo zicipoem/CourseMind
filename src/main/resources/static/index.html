@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>CourseMind · 本地课程知识库问答</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css?v=20261227-3">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="/?v=20261227-3"><span class="logo">CM</span>CourseMind</a>
+  <nav class="nav">
+    <a href="/?v=20261227-3" class="active" aria-current="page">首页</a>
+    <a href="/upload.html?v=20261227-3">课件</a>
+    <a href="/chat.html?v=20261227-3">问答</a>
+    <a href="/plan.html?v=20261227-3">每日任务</a>
+    <a href="/exam.html?v=20261227-3">考试信息</a>
+  </nav>
+  <div class="header-right">
+    <a class="status" id="health" href="/api/health" target="_blank" rel="noopener">
+      <span class="dot"></span><span class="text">检查中…</span>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>把本学期课件，变成一个<br>能对话的知识库</h1>
+    <p class="sub">
+      上传 PDF、PPT、Word，系统在本地完成解析、切片与向量化；
+      用自然语言提问，答案会标注文件名和原文位置。默认全程本地，需要时可在右上角启用外部 API。
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/upload.html?v=20261227-3">上传课件</a>
+      <a class="btn" href="/chat.html?v=20261227-3">开始提问</a>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="系统概况">
+    <div class="stat">
+      <div class="num" id="doc-count">-</div>
+      <div class="label">已入库课件</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="chunk-count">-</div>
+      <div class="label">可检索片段</div>
+    </div>
+    <div class="stat">
+      <div class="num" id="model-name" style="font-size: 16px; padding-top: 6px;">-</div>
+      <div class="label" id="model-engine-label">当前对话模型</div>
+      <div class="model-engine" id="model-engine">读取中…</div>
+    </div>
+  </section>
+
+  <section class="exam-board" id="exam-board" aria-label="考试信息与今日任务">
+    <div class="exam-countdown" id="exam-countdown" hidden>
+      <div class="exam-label" id="exam-label">距离考试</div>
+      <div class="exam-days"><span id="exam-days">--</span><small id="exam-unit">天</small></div>
+      <div class="exam-clock" id="exam-clock">--:--:--</div>
+      <div class="exam-status" id="exam-status"></div>
+    </div>
+    <div class="exam-main" id="exam-main" hidden>
+      <div class="exam-head">
+        <h2 id="exam-title">考试信息</h2>
+        <a class="small" href="/exam.html?v=20261227-3">编辑考试信息</a>
+      </div>
+      <div class="exam-meta" id="exam-meta"></div>
+      <div class="exam-notes" id="exam-notes" hidden></div>
+      <div class="exam-tasks">
+        <div class="exam-tasks-head">
+          <strong>今日任务</strong>
+          <span class="exam-tasks-side">
+            <span class="small muted" id="home-task-summary">--</span>
+            <a class="small" href="/plan.html?v=20261227-3">管理</a>
+          </span>
+        </div>
+        <div class="progress"><span id="home-task-bar"></span></div>
+        <div class="task-list" id="home-tasks"></div>
+      </div>
+    </div>
+    <div class="exam-empty" id="exam-empty" hidden>
+      <div>
+        <h2>还没有考试信息</h2>
+        <p class="small muted">填写考试名称、时间、考场，首页就会显示倒计时和今日任务。</p>
+      </div>
+      <a class="btn btn-primary" href="/exam.html?v=20261227-3">去填写</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <article class="feature">
+      <div class="ico">📄</div>
+      <h3>多格式，上传即入库</h3>
+      <p>支持 PDF、PPT/PPTX、DOC/DOCX、Markdown、TXT。后台自动解析、切片、向量化，大文件不阻塞页面。</p>
+    </article>
+    <article class="feature">
+      <div class="ico">🔎</div>
+      <h3>答案能回到原文</h3>
+      <p>每条回答都附带来源：文件名、页码、幻灯片号或段落区间，PDF 可直接跳到对应页。</p>
+    </article>
+    <article class="feature">
+      <div class="ico">🔀</div>
+      <h3>本地优先，外部可选</h3>
+      <p>默认由本机 Ollama 生成答案；本地对话模型不可用时，可在右上角配置外部 API 兜底。检索与向量仍在本机完成。</p>
+    </article>
+  </section>
+</main>
+
+<script type="module" src="/js/home.js?v=20261227-3"></script>
+</body>
+</html>

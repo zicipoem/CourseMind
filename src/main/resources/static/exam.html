@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>考试信息 · CourseMind</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css?v=20261227-3">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="/?v=20261227-3"><span class="logo">CM</span>CourseMind</a>
+  <nav class="nav">
+    <a href="/?v=20261227-3">首页</a>
+    <a href="/upload.html?v=20261227-3">课件</a>
+    <a href="/chat.html?v=20261227-3">问答</a>
+    <a href="/plan.html?v=20261227-3">每日任务</a>
+    <a href="/exam.html?v=20261227-3" class="active" aria-current="page">考试信息</a>
+  </nav>
+  <div class="header-right">
+    <a class="status" id="health" href="/api/health" target="_blank" rel="noopener">
+      <span class="dot"></span><span class="text">检查中…</span>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+      <div class="plan-grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>考试信息</h2>
+        <span class="small muted">首页倒计时数据</span>
+      </div>
+      <div class="field">
+        <label for="exam-title-input">考试名称</label>
+        <input id="exam-title-input" placeholder="例如：Hadoop 期末考试">
+      </div>
+      <div class="field-row three">
+        <div class="field">
+          <label for="exam-date-input">考试日期</label>
+          <input id="exam-date-input" type="date">
+        </div>
+        <div class="field">
+          <label for="exam-time-input">开始时间</label>
+          <input id="exam-time-input" type="time">
+        </div>
+        <div class="field">
+          <label for="exam-seat-input">座位号</label>
+          <input id="exam-seat-input" placeholder="选填">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="exam-duration-input">考试时长（分钟）</label>
+          <input id="exam-duration-input" type="number" min="1" max="600" value="120">
+        </div>
+        <div class="field">
+          <label for="exam-location-input">考试地点</label>
+          <input id="exam-location-input" placeholder="例如：教三 302">
+        </div>
+      </div>
+      <div class="field">
+        <label for="exam-notes-input">考试备注</label>
+        <input id="exam-notes-input" placeholder="考试范围、注意事项">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="save-exam" type="button">保存考试信息</button>
+        <button class="btn btn-danger" id="clear-exam" type="button" hidden>清除</button>
+      </div>
+    </section>
+
+    <section class="card exam-preview">
+      <div class="card-head">
+        <h2>考试倒计时</h2>
+        <a class="small" href="/?v=20261227-3">返回首页</a>
+      </div>
+      <div id="preview-empty" class="preview-empty">
+        <div class="preview-empty-icon">📅</div>
+        <p class="muted">保存考试信息后，这里和首页都会显示倒计时。</p>
+      </div>
+      <div id="preview-body" hidden>
+        <div class="preview-countdown">
+          <div class="exam-label" id="plan-exam-label">距离考试</div>
+          <div class="exam-days"><span id="plan-exam-days">--</span><small id="plan-exam-unit">天</small></div>
+          <div class="exam-clock" id="plan-exam-clock">--:--:--</div>
+          <div class="exam-status" id="plan-exam-status"></div>
+        </div>
+        <div class="preview-meta" id="plan-exam-meta"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="/js/exam-page.js?v=20261227-3"></script>
+</body>
+</html>

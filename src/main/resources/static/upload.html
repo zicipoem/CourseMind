@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>课件管理 · CourseMind</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css?v=20261227-3">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="/?v=20261227-3"><span class="logo">CM</span>CourseMind</a>
+  <nav class="nav">
+    <a href="/?v=20261227-3">首页</a>
+    <a href="/upload.html?v=20261227-3" class="active" aria-current="page">课件</a>
+    <a href="/chat.html?v=20261227-3">问答</a>
+    <a href="/plan.html?v=20261227-3">每日任务</a>
+    <a href="/exam.html?v=20261227-3">考试信息</a>
+  </nav>
+  <div class="header-right">
+    <a class="status" id="health" href="/api/health" target="_blank" rel="noopener">
+      <span class="dot"></span><span class="text">检查中…</span>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+      <section class="card">
+        <div class="card-head">
+          <h2>上传课件</h2>
+          <span class="card-head-side">
+            <span id="summary" class="small muted"></span>
+          </span>
+        </div>
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="上传课件">
+      <strong>拖拽文件到这里，或点击选择</strong>
+      <div class="hint">支持 PDF / PPT / PPTX / DOC / DOCX / MD / TXT · 单文件 ≤ 50MB · 一次最多 10 个</div>
+    </div>
+    <input type="file" id="file-input" multiple hidden
+           accept=".pdf,.ppt,.pptx,.doc,.docx,.md,.txt">
+    <div class="queue" id="queue"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>已入库课件</h2>
+      <button class="btn btn-sm" id="refresh" type="button">刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>文件名</th>
+          <th>类型</th>
+          <th>状态</th>
+          <th>页 / 段</th>
+          <th>片段</th>
+          <th>大小</th>
+          <th>上传时间</th>
+          <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="doc-list"></tbody>
+      </table>
+    </div>
+      </section>
+</main>
+
+<script type="module">
+  import { initUploadPage } from '/js/upload.js?v=20261227-3';
+  import { getHealth } from '/js/api.js?v=20261227-3';
+  import { setHealth } from '/js/ui.js?v=20261227-3';
+
+  initUploadPage();
+  getHealth().then((health) => setHealth(document.querySelector('#health'), health))
+    .catch(() => setHealth(document.querySelector('#health'), { status: 'DOWN' }));
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+
+spring:
+  application:
+    name: coursemind
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 200MB
+  mvc:
+    async:
+      request-timeout: 300s
+  web:
+    resources:
+      cache:
+        period: 0
+        cachecontrol:
+          no-cache: true
+          no-store: true
+          must-revalidate: true
+
+logging:
+  level:
+    root: INFO
+    com.coursemind: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{requestId}] %logger{36} - %msg%n"
+
+app:
+  data-dir: ./data
+  allowed-extensions: pdf,ppt,pptx,doc,docx,md,txt
+  max-file-size-mb: 50
+  max-request-size-mb: 200
+
+ollama:
+  base-url: http://127.0.0.1:11434
+  chat-model: qwen2.5:3b
+  embedding-model: bge-m3
+  embedding-dim: 1024
+  timeout: 300s
+  temperature: 0.2
+  top-p: 0.9
+  num-ctx: 8192
+  num-predict: 384
+
+rag:
+  chunk-size: 500
+  chunk-overlap: 50
+  min-chunk-size: 80
+  max-results: 5
+  over-fetch: 15
+  min-score: 0.68
+  relative-gap: 0.10
+  max-per-document: 2
+  max-context-chars: 4000
+  max-history-turns: 3

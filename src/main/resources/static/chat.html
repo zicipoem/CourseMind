@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>智能问答 · CourseMind</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css?v=20261227-3">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="/?v=20261227-3"><span class="logo">CM</span>CourseMind</a>
+  <nav class="nav">
+    <a href="/?v=20261227-3">首页</a>
+    <a href="/upload.html?v=20261227-3">课件</a>
+    <a href="/chat.html?v=20261227-3" class="active" aria-current="page">问答</a>
+    <a href="/plan.html?v=20261227-3">每日任务</a>
+    <a href="/exam.html?v=20261227-3">考试信息</a>
+  </nav>
+  <div class="header-right">
+    <a class="status" id="health" href="/api/health" target="_blank" rel="noopener">
+      <span class="dot"></span><span class="text">检查中…</span>
+    </a>
+  </div>
+</header>
+
+<div class="chat-layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="row">
+        <h2>已入库课件</h2>
+        <label class="small muted">
+          <input type="checkbox" id="select-all"> 全选
+        </label>
+      </div>
+    </div>
+    <div class="doc-list" id="doc-list"></div>
+    <div class="sidebar-foot" id="sidebar-foot">加载中…</div>
+  </aside>
+
+  <main class="chat-main">
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="empty" id="empty-state">
+        <h3>开始提问吧</h3>
+        <p>可以问「第三章的核心证明思路是什么」「这个算法的时间复杂度」……</p>
+      </div>
+    </div>
+
+    <div class="composer">
+      <textarea id="input" rows="1" maxlength="500" placeholder="输入你的问题…"></textarea>
+      <div class="composer-bar">
+        <span class="hint">Enter 发送 · Shift+Enter 换行</span>
+        <span class="grow"></span>
+        <span id="char-count">0/500</span>
+        <button class="btn btn-sm" id="new-chat" type="button">新对话</button>
+        <button class="btn btn-sm btn-primary" id="stop" type="button" hidden>停止</button>
+        <button class="btn btn-sm btn-primary" id="send" type="button">发送</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+  import { initChatPage } from '/js/chat.js?v=20261227-3';
+  initChatPage();
+</script>
+</body>
+</html>

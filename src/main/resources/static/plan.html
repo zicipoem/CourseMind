@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>每日任务 · CourseMind</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css?v=20261227-3">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="/?v=20261227-3"><span class="logo">CM</span>CourseMind</a>
+  <nav class="nav">
+    <a href="/?v=20261227-3">首页</a>
+    <a href="/upload.html?v=20261227-3">课件</a>
+    <a href="/chat.html?v=20261227-3">问答</a>
+    <a href="/plan.html?v=20261227-3" class="active" aria-current="page">每日任务</a>
+    <a href="/exam.html?v=20261227-3">考试信息</a>
+  </nav>
+  <div class="header-right">
+    <a class="status" id="health" href="/api/health" target="_blank" rel="noopener">
+      <span class="dot"></span><span class="text">检查中…</span>
+    </a>
+  </div>
+</header>
+
+<main class="container">
+      <section class="card plan-exam-strip">
+    <div class="plan-exam-empty" id="plan-exam-empty" hidden>
+      <div>
+        <h2>还没有考试信息</h2>
+        <p class="small muted">填写考试名称、时间和考场后，首页和这里都会显示倒计时。</p>
+      </div>
+      <a class="btn btn-sm btn-primary" href="/exam.html?v=20261227-3">去填写</a>
+    </div>
+    <div class="plan-exam-content" id="plan-exam-content">
+      <div class="plan-exam-count">
+        <div class="exam-label" id="plan-exam-label">距离考试</div>
+        <div class="exam-days"><span id="plan-exam-days">--</span><small id="plan-exam-unit">天</small></div>
+        <div class="exam-clock" id="plan-exam-clock">--:--:--</div>
+        <div class="exam-status" id="plan-exam-status"></div>
+      </div>
+      <div class="plan-exam-info">
+        <div class="exam-head">
+          <h2 id="plan-exam-title">考试信息</h2>
+          <a class="small" href="/exam.html?v=20261227-3">编辑考试信息</a>
+        </div>
+        <div class="exam-meta" id="plan-exam-meta"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card task-card">
+    <div class="card-head">
+      <h2>每日任务</h2>
+      <div class="date-nav">
+        <button class="btn btn-sm" id="prev-day" type="button" aria-label="前一天">‹</button>
+        <input id="task-date" type="date">
+        <button class="btn btn-sm" id="next-day" type="button" aria-label="后一天">›</button>
+        <button class="btn btn-sm" id="today-btn" type="button">今天</button>
+      </div>
+    </div>
+
+    <div class="task-summary">
+      <span class="small muted" id="task-summary">加载中…</span>
+      <div class="progress"><span id="task-bar"></span></div>
+    </div>
+
+    <div class="task-add">
+      <input id="new-task-title" placeholder="新增任务，例如：复习 MapReduce 的 Shuffle 过程">
+      <input id="new-task-minutes" type="number" min="5" max="600" value="30" aria-label="预计分钟">
+      <button class="btn btn-primary" id="add-task" type="button">添加</button>
+    </div>
+
+    <div id="task-list" class="plan-task-list"></div>
+      </section>
+</main>
+
+<script type="module" src="/js/plan.js?v=20261227-3"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+target/
+data/
+*.log
+.env
+.env.*
+*.local
+*.pem
+*.key
+ai-settings.json
+.tmp/
+.idea/
+*.iml
+.vscode/
+.DS_Store
